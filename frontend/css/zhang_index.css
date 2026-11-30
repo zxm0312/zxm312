@@ -1,0 +1,338 @@
+/*
+ * 姓名：张轩铭 | 学号：24001010312 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
+ * 说明：首页样式（深色玻璃质感 + 渐变强调色）
+ */
+:root {
+  --zhang-bg: #060a14;
+  --zhang-bg-soft: #0c1424;
+  --zhang-text: #e9f0ff;
+  --zhang-muted: #93a4c4;
+  --zhang-line: rgba(148, 180, 255, 0.14);
+  --zhang-cyan: #4cc9f0;
+  --zhang-violet: #a78bfa;
+  --zhang-blue: #3b82f6;
+  --zhang-radius: 18px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(1100px 620px at 12% -10%, rgba(59, 130, 246, 0.22), transparent 60%),
+    radial-gradient(900px 560px at 92% 8%, rgba(167, 139, 250, 0.18), transparent 62%),
+    radial-gradient(800px 700px at 50% 115%, rgba(76, 201, 240, 0.12), transparent 65%),
+    var(--zhang-bg);
+  color: var(--zhang-text);
+  font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, -apple-system, sans-serif;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+/* ---------- 背景画布 ---------- */
+.zhang_canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.zhang_page {
+  position: relative;
+  z-index: 1;
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 56px 0 40px;
+}
+
+/* ---------- 顶部信息 ---------- */
+.zhang_header {
+  padding: 8px 0 44px;
+  border-bottom: 1px solid var(--zhang-line);
+}
+
+.zhang_header_bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 26px;
+}
+
+.zhang_badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(76, 201, 240, 0.4);
+  background: rgba(76, 201, 240, 0.1);
+  color: var(--zhang-cyan);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+}
+
+.zhang_badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--zhang-cyan);
+  box-shadow: 0 0 10px var(--zhang-cyan);
+}
+
+.zhang_author {
+  color: var(--zhang-muted);
+  font-size: 14px;
+  letter-spacing: 0.04em;
+}
+
+.zhang_title {
+  font-size: clamp(30px, 5.2vw, 54px);
+  line-height: 1.16;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  background: linear-gradient(100deg, #ffffff 12%, #9ac8ff 52%, #c4b5fd 88%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.zhang_subtitle {
+  max-width: 760px;
+  margin-top: 18px;
+  color: var(--zhang-muted);
+  font-size: clamp(14px, 1.4vw, 16px);
+}
+
+.zhang_tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+  list-style: none;
+}
+
+.zhang_tags li {
+  padding: 5px 13px;
+  border-radius: 8px;
+  border: 1px solid var(--zhang-line);
+  background: rgba(255, 255, 255, 0.035);
+  color: #b9c8e4;
+  font-size: 13px;
+}
+
+/* ---------- 导航区域 ---------- */
+.zhang_main {
+  padding: 44px 0 10px;
+}
+
+.zhang_section_head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.zhang_section_head h2 {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.zhang_section_head h2::before {
+  content: "";
+  display: inline-block;
+  width: 4px;
+  height: 16px;
+  margin-right: 10px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--zhang-cyan), var(--zhang-violet));
+  vertical-align: -2px;
+}
+
+.zhang_section_head p {
+  color: var(--zhang-muted);
+  font-size: 13px;
+}
+
+.zhang_grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(248px, 1fr));
+  gap: 18px;
+}
+
+.zhang_card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 178px;
+  padding: 22px 22px 18px;
+  border-radius: var(--zhang-radius);
+  border: 1px solid var(--zhang-line);
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015) 58%),
+    rgba(10, 18, 33, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: inherit;
+  text-decoration: none;
+  overflow: hidden;
+  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.zhang_card::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: radial-gradient(320px 160px at 18% 0%, rgba(76, 201, 240, 0.16), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  pointer-events: none;
+}
+
+.zhang_card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(76, 201, 240, 0.45);
+  box-shadow: 0 20px 44px rgba(3, 8, 20, 0.62), 0 0 0 1px rgba(76, 201, 240, 0.1) inset;
+}
+
+.zhang_card:hover::after {
+  opacity: 1;
+}
+
+.zhang_card_no {
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  color: rgba(76, 201, 240, 0.78);
+}
+
+.zhang_card h3 {
+  margin: 10px 0 8px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.zhang_card p {
+  flex: 1;
+  color: var(--zhang-muted);
+  font-size: 13.5px;
+}
+
+.zhang_card_foot {
+  margin-top: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  letter-spacing: 0.05em;
+  color: #8fb6e8;
+}
+
+.zhang_card_foot i {
+  font-style: normal;
+  transition: transform 0.28s ease;
+}
+
+.zhang_card:hover .zhang_card_foot i {
+  transform: translateX(4px);
+}
+
+.zhang_card_pending {
+  opacity: 0.62;
+  cursor: default;
+}
+
+.zhang_card_pending:hover {
+  transform: none;
+  border-color: var(--zhang-line);
+  box-shadow: none;
+}
+
+.zhang_card_pending:hover::after {
+  opacity: 0;
+}
+
+.zhang_card_pending .zhang_card_no,
+.zhang_card_pending .zhang_card_foot {
+  color: rgba(147, 164, 196, 0.75);
+}
+
+/* ---------- 页脚 ---------- */
+.zhang_footer {
+  margin-top: 52px;
+  padding-top: 22px;
+  border-top: 1px solid var(--zhang-line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  color: rgba(147, 164, 196, 0.8);
+  font-size: 13px;
+}
+
+.zhang_dot {
+  opacity: 0.6;
+}
+
+/* ---------- 入场动画 ---------- */
+.zhang_reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: zhang_fade_up 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+.zhang_card.zhang_reveal:nth-child(2) { animation-delay: 0.08s; }
+.zhang_card.zhang_reveal:nth-child(3) { animation-delay: 0.16s; }
+.zhang_card.zhang_reveal:nth-child(4) { animation-delay: 0.24s; }
+
+@keyframes zhang_fade_up {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zhang_reveal {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 640px) {
+  .zhang_page {
+    width: calc(100% - 32px);
+    padding-top: 36px;
+  }
+
+  .zhang_header {
+    padding-bottom: 32px;
+  }
+
+  .zhang_grid {
+    grid-template-columns: 1fr;
+  }
+
+  .zhang_card {
+    min-height: 156px;
+  }
+}
