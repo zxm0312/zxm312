@@ -1,0 +1,57 @@
+<!-- 姓名：张轩铭 | 学号：24001010312 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>管理端登录 | AI 办公重复文本清理工具</title>
+  <link rel="stylesheet" href="../css/zhang_iconfont.css">
+  <link rel="stylesheet" href="../css/zhang_index.css">
+  <link rel="stylesheet" href="../css/zhang_admin.css">
+</head>
+<body class="zhang_admin_body" data-admin-page="login">
+  <main class="zhang_admin_login">
+    <section class="zhang_admin_login_card" aria-labelledby="zhang_admin_login_title">
+      <p class="zhang_admin_kicker">// ADMIN CONSOLE ACCESS</p>
+      <h1 class="zhang_admin_login_title" id="zhang_admin_login_title">管理端登录</h1>
+      <p class="zhang_admin_login_desc">
+        仅限管理员账号进入。登录后将跳转仪表盘，可管理文章、分类与用户。
+      </p>
+
+      <form class="zhang_admin_form" id="zhang_admin_login_form" novalidate>
+        <label class="zhang_admin_field">
+          <span class="zhang_admin_field_label">账号 USERNAME <em>*</em></span>
+          <input
+            class="zhang_admin_input"
+            id="zhang_admin_login_username"
+            type="text"
+            autocomplete="username"
+            placeholder="请输入管理员账号">
+        </label>
+
+        <label class="zhang_admin_field">
+          <span class="zhang_admin_field_label">密码 PASSWORD <em>*</em></span>
+          <input
+            class="zhang_admin_input"
+            id="zhang_admin_login_password"
+            type="password"
+            autocomplete="current-password"
+            placeholder="请输入管理员密码">
+        </label>
+
+        <button class="zhang_admin_btn zhang_admin_btn_primary" type="submit" id="zhang_admin_login_btn">登录 / SIGN IN</button>
+        <p class="zhang_admin_form_msg" id="zhang_admin_login_msg" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="zhang_admin_login_foot">
+        <a class="zhang_admin_link" href="../index.html">返回前台 / BACK TO SITE</a>
+        <span>24001010312 · 张轩铭</span>
+      </div>
+    </section>
+  </main>
+
+  <div class="zhang_admin_toast" id="zhang_admin_toast" role="status" aria-live="polite"></div>
+
+  <script src="../js/zhang_admin.js"></script>
+</body>
+</html>

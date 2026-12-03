@@ -1,0 +1,67 @@
+<!-- 姓名：张轩铭 | 学号：24001010312 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>模板中心 | AI 办公重复文本清理工具</title>
+  <link rel="stylesheet" href="css/zhang_iconfont.css">
+  <link rel="stylesheet" href="css/zhang_mobile.css">
+</head>
+<body data-page="list">
+  <canvas id="zhang_canvas" class="zhang_canvas" aria-hidden="true"></canvas>
+  <div class="zhang_scanlines" aria-hidden="true"></div>
+
+  <div class="zhang_m_page">
+    <header class="zhang_m_header">
+      <a class="zhang_m_brand" href="index.html" aria-label="返回首页">
+        <span class="zhang_m_logo">L</span>
+        <b>模板中心</b>
+      </a>
+      <span class="zhang_m_header_meta">TEMPLATE</span>
+      <a class="zhang_m_header_action" href="search.html" aria-label="搜索模板">
+        <i class="zhang_icon zhang_icon_list"></i>
+      </a>
+    </header>
+
+    <main>
+      <p class="zhang_m_kicker">// TEMPLATE LIBRARY</p>
+      <h1 class="zhang_m_title">办公去重模板库</h1>
+      <p class="zhang_m_desc">按场景挑选模板，快速把重复段落、会议冗余话术整理干净。</p>
+
+      <form class="zhang_m_search" id="zhang_list_search_form" action="search.html" method="get" role="search">
+        <input id="zhang_list_search_input" name="kw" type="search" placeholder="搜索模板关键词" autocomplete="off">
+        <button type="submit">搜索</button>
+      </form>
+
+      <div class="zhang_m_tabs" id="zhang_list_tabs" aria-label="模板分类"></div>
+
+      <section class="zhang_m_section" aria-label="模板列表">
+        <div class="zhang_m_section_head">
+          <h2><span>//</span> 全部模板</h2>
+          <span class="zhang_m_header_meta" id="zhang_list_count">加载中…</span>
+        </div>
+        <div class="zhang_m_list" id="zhang_list_articles"></div>
+        <button class="zhang_m_btn zhang_m_btn_ghost zhang_m_btn_block" id="zhang_list_more" type="button" hidden>加载更多</button>
+      </section>
+    </main>
+
+    <footer class="zhang_m_footer">
+      <span>24001010312 · 张轩铭 · 2026</span>
+      <span>TEMPLATE LIBRARY / MOBILE</span>
+    </footer>
+  </div>
+
+  <button class="zhang_m_top" id="zhang_top_btn" type="button" aria-label="返回顶部">↑</button>
+
+  <nav class="zhang_m_tabbar" aria-label="底部导航">
+    <a class="zhang_m_tab" href="index.html" data-tab="index"><i class="zhang_icon zhang_icon_home"></i><span>首页</span></a>
+    <a class="zhang_m_tab" href="list.html" data-tab="list"><i class="zhang_icon zhang_icon_list"></i><span>模板</span></a>
+    <a class="zhang_m_tab" href="clean.html" data-tab="clean"><i class="zhang_icon zhang_icon_clean"></i><span>清理</span></a>
+    <a class="zhang_m_tab" href="profile.html" data-tab="profile"><i class="zhang_icon zhang_icon_chart"></i><span>我的</span></a>
+  </nav>
+
+  <script src="js/zhang_mobile.js"></script>
+  <script src="js/zhang_index.js"></script>
+</body>
+</html>

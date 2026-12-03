@@ -1,0 +1,81 @@
+<!-- 姓名：张轩铭 | 学号：24001010312 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>登录 | AI 办公重复文本清理工具</title>
+  <link rel="stylesheet" href="css/zhang_iconfont.css">
+  <link rel="stylesheet" href="css/zhang_mobile.css">
+</head>
+<body data-page="login">
+  <canvas id="zhang_canvas" class="zhang_canvas" aria-hidden="true"></canvas>
+  <div class="zhang_scanlines" aria-hidden="true"></div>
+
+  <div class="zhang_m_page">
+    <header class="zhang_m_header">
+      <a class="zhang_m_back" href="index.html"><i>‹</i> 首页</a>
+      <span class="zhang_m_header_title">登录</span>
+      <a class="zhang_m_header_action" href="register.html" aria-label="注册账号">
+        <i class="zhang_icon zhang_icon_chart"></i>
+      </a>
+    </header>
+
+    <main>
+      <p class="zhang_m_kicker">// USER LOGIN</p>
+      <h1 class="zhang_m_title">账号登录</h1>
+      <p class="zhang_m_desc">登录后可收藏模板、同步清理历史，并保存个人设置。</p>
+
+      <div class="zhang_m_card">
+        <div class="zhang_m_card_head">
+          <span>身份验证 / AUTH</span>
+          <span>SECURE</span>
+        </div>
+        <form class="zhang_m_form" id="zhang_login_form" novalidate>
+          <div class="zhang_m_field">
+            <label class="zhang_m_label" for="zhang_login_username">用户名 / USERNAME</label>
+            <input class="zhang_m_input" id="zhang_login_username" name="username" type="text" placeholder="4-20 位字母、数字或下划线" autocomplete="username">
+            <span class="zhang_m_field_err"></span>
+          </div>
+          <div class="zhang_m_field">
+            <label class="zhang_m_label" for="zhang_login_password">密码 / PASSWORD</label>
+            <input class="zhang_m_input" id="zhang_login_password" name="password" type="password" placeholder="6-20 位密码" autocomplete="current-password">
+            <span class="zhang_m_field_err"></span>
+          </div>
+          <button class="zhang_m_btn zhang_m_btn_block" id="zhang_login_submit" type="submit">登录 / LOGIN</button>
+        </form>
+        <p class="zhang_m_form_foot">还没有账号？<a href="register.html">立即注册</a></p>
+      </div>
+
+      <div class="zhang_m_card" id="zhang_login_admin" hidden>
+        <div class="zhang_m_card_head">
+          <span>管理员登录成功 / ADMIN</span>
+          <span>OK</span>
+        </div>
+        <p class="zhang_m_desc">检测到管理员账号，可进入管理端，或前往个人中心查看资料。</p>
+        <div class="zhang_m_actions">
+          <a class="zhang_m_btn" href="admin/dashboard.html">进入管理端</a>
+          <a class="zhang_m_btn zhang_m_btn_ghost" href="profile.html">个人中心</a>
+        </div>
+      </div>
+    </main>
+
+    <footer class="zhang_m_footer">
+      <span>24001010312 · 张轩铭 · 2026</span>
+      <span>LOGIN / MOBILE</span>
+    </footer>
+  </div>
+
+  <button class="zhang_m_top" id="zhang_top_btn" type="button" aria-label="返回顶部">↑</button>
+
+  <nav class="zhang_m_tabbar" aria-label="底部导航">
+    <a class="zhang_m_tab" href="index.html" data-tab="index"><i class="zhang_icon zhang_icon_home"></i><span>首页</span></a>
+    <a class="zhang_m_tab" href="list.html" data-tab="list"><i class="zhang_icon zhang_icon_list"></i><span>模板</span></a>
+    <a class="zhang_m_tab" href="clean.html" data-tab="clean"><i class="zhang_icon zhang_icon_clean"></i><span>清理</span></a>
+    <a class="zhang_m_tab" href="profile.html" data-tab="profile"><i class="zhang_icon zhang_icon_chart"></i><span>我的</span></a>
+  </nav>
+
+  <script src="js/zhang_mobile.js"></script>
+  <script src="js/zhang_index.js"></script>
+</body>
+</html>

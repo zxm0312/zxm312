@@ -1,0 +1,123 @@
+<!-- 姓名：张轩铭 | 学号：24001010312 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>管理端 · 文章管理 | AI 办公重复文本清理工具</title>
+  <link rel="stylesheet" href="../css/zhang_iconfont.css">
+  <link rel="stylesheet" href="../css/zhang_index.css">
+  <link rel="stylesheet" href="../css/zhang_admin.css">
+</head>
+<body class="zhang_admin_body" data-admin-page="article">
+  <div class="zhang_admin_shell">
+    <header class="zhang_admin_top">
+      <div class="zhang_admin_top_main">
+        <p class="zhang_admin_kicker">SYS://ZHANG_ADMIN / ARTICLE</p>
+        <h1 class="zhang_admin_page_title">文章管理</h1>
+      </div>
+      <div class="zhang_admin_top_side">
+        <span class="zhang_admin_who" id="zhang_admin_who">管理员</span>
+        <button class="zhang_admin_logout" type="button" id="zhang_admin_logout">退出</button>
+      </div>
+    </header>
+
+    <main class="zhang_admin_main">
+      <section class="zhang_admin_toolbar" aria-label="文章搜索与新增">
+        <form class="zhang_admin_search" id="zhang_admin_article_search">
+          <input
+            class="zhang_admin_input"
+            id="zhang_admin_kw"
+            type="search"
+            placeholder="搜索标题 / 摘要"
+            autocomplete="off">
+          <select class="zhang_admin_select" id="zhang_admin_article_filter" aria-label="按分类筛选">
+            <option value="">全部分类</option>
+          </select>
+          <button class="zhang_admin_btn" type="submit">搜索</button>
+        </form>
+        <button class="zhang_admin_btn zhang_admin_btn_primary zhang_admin_add" type="button" id="zhang_admin_article_add">+ 新增文章</button>
+      </section>
+
+      <section aria-label="文章列表">
+        <div class="zhang_admin_list" id="zhang_admin_article_list"></div>
+        <div class="zhang_admin_pager" id="zhang_admin_article_pager" hidden>
+          <button class="zhang_admin_btn zhang_admin_btn_sm" type="button" id="zhang_admin_article_prev">上一页</button>
+          <span id="zhang_admin_article_pageinfo">第 1 / 1 页</span>
+          <button class="zhang_admin_btn zhang_admin_btn_sm" type="button" id="zhang_admin_article_next">下一页</button>
+        </div>
+      </section>
+
+      <footer class="zhang_admin_foot">
+        <span>ARTICLE MANAGEMENT</span>
+        <span>24001010312 · 张轩铭</span>
+      </footer>
+    </main>
+  </div>
+
+  <nav class="zhang_admin_nav" aria-label="管理端导航">
+    <a href="dashboard.html"><i class="zhang_icon zhang_icon_chart"></i><span>仪表盘</span></a>
+    <a class="is_active" href="article.html" aria-current="page"><i class="zhang_icon zhang_icon_list"></i><span>文章</span></a>
+    <a href="category.html"><i class="zhang_icon zhang_icon_database"></i><span>分类</span></a>
+    <a href="user.html"><span class="zhang_admin_nav_glyph">◉</span><span>用户</span></a>
+    <a href="../index.html"><i class="zhang_icon zhang_icon_home"></i><span>返回前台</span></a>
+  </nav>
+
+  <!-- 文章新增 / 编辑弹窗 -->
+  <div class="zhang_admin_modal" id="zhang_admin_article_modal" hidden>
+    <div class="zhang_admin_modal_mask" data-act="close"></div>
+    <div class="zhang_admin_modal_card" role="dialog" aria-modal="true" aria-labelledby="zhang_admin_article_modal_title">
+      <div class="zhang_admin_modal_head">
+        <h2 id="zhang_admin_article_modal_title">新增文章</h2>
+        <button class="zhang_admin_modal_close" type="button" data-act="close" aria-label="关闭">✕</button>
+      </div>
+
+      <form class="zhang_admin_form" id="zhang_admin_article_form" novalidate>
+        <label class="zhang_admin_field">
+          <span class="zhang_admin_field_label">标题 TITLE <em>*</em></span>
+          <input class="zhang_admin_input" id="zhang_admin_article_title" type="text" maxlength="120" placeholder="请输入文章标题">
+        </label>
+
+        <label class="zhang_admin_field">
+          <span class="zhang_admin_field_label">摘要 SUMMARY</span>
+          <textarea class="zhang_admin_textarea" id="zhang_admin_article_summary" rows="2" maxlength="255" placeholder="一句话概括文章内容"></textarea>
+        </label>
+
+        <label class="zhang_admin_field">
+          <span class="zhang_admin_field_label">封面 COVER</span>
+          <input class="zhang_admin_input" id="zhang_admin_article_cover" type="text" placeholder="images/xxx.jpg（本地图片路径）">
+        </label>
+
+        <label class="zhang_admin_field">
+          <span class="zhang_admin_field_label">分类 CATEGORY <em>*</em></span>
+          <select class="zhang_admin_select" id="zhang_admin_article_form_category">
+            <option value="">请选择分类</option>
+          </select>
+        </label>
+
+        <label class="zhang_admin_field">
+          <span class="zhang_admin_field_label">正文 CONTENT</span>
+          <textarea class="zhang_admin_textarea" id="zhang_admin_article_content" rows="7" placeholder="请输入文章正文内容"></textarea>
+        </label>
+
+        <label class="zhang_admin_field">
+          <span class="zhang_admin_field_label">状态 STATUS</span>
+          <select class="zhang_admin_select" id="zhang_admin_article_status">
+            <option value="1">已发布</option>
+            <option value="0">草稿</option>
+          </select>
+        </label>
+
+        <div class="zhang_admin_form_actions">
+          <button class="zhang_admin_btn" type="button" data-act="close">取消</button>
+          <button class="zhang_admin_btn zhang_admin_btn_primary" type="submit" id="zhang_admin_article_save">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="zhang_admin_toast" id="zhang_admin_toast" role="status" aria-live="polite"></div>
+
+  <script src="../js/zhang_admin.js"></script>
+</body>
+</html>

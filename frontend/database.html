@@ -1,0 +1,101 @@
+<!-- 姓名：张轩铭 | 学号：24001010312 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数据库连接 | AI 办公重复文本清理工具</title>
+  <link rel="stylesheet" href="css/zhang_iconfont.css">
+  <link rel="stylesheet" href="css/zhang_index.css">
+  <link rel="stylesheet" href="css/zhang_database.css">
+</head>
+<body>
+  <!-- 背景动画画布 -->
+  <canvas id="zhang_canvas" class="zhang_canvas" aria-hidden="true"></canvas>
+  <!-- 扫描线覆盖层 -->
+  <div class="zhang_scanlines" aria-hidden="true"></div>
+
+  <div class="zhang_page zhang_db_page">
+    <!-- 顶部信息 -->
+    <header class="zhang_db_head zhang_reveal">
+      <a class="zhang_back" href="index.html"><i class="zhang_icon zhang_icon_home"></i> 返回首页 / BACK</a>
+      <p class="zhang_kicker">// MYSQL DATABASE LINK</p>
+      <h1 class="zhang_db_title">数据库连接</h1>
+      <p class="zhang_db_desc">
+        输入 MySQL 账号与密码，测试后端服务能否成功连接数据库。
+        连接结果会显示在本页，同时输出到浏览器控制台。
+      </p>
+    </header>
+
+    <!-- 连接表单 -->
+    <main class="zhang_db_main">
+      <section class="zhang_db_panel zhang_reveal">
+        <div class="zhang_db_panel_bar">
+          <span><i class="zhang_icon zhang_icon_database"></i> CONNECTION_CONFIG</span>
+          <span class="zhang_db_state" id="zhang_db_state">IDLE</span>
+        </div>
+
+        <form class="zhang_db_form" id="zhang_db_form" autocomplete="off">
+          <label class="zhang_field">
+            <span class="zhang_field_label">USERNAME / 用户名</span>
+            <input
+              class="zhang_input"
+              type="text"
+              id="zhang_db_user"
+              name="username"
+              value="root"
+              placeholder="请输入数据库用户名"
+              required>
+          </label>
+
+          <label class="zhang_field">
+            <span class="zhang_field_label">PASSWORD / 密码</span>
+            <input
+              class="zhang_input"
+              type="password"
+              id="zhang_db_pwd"
+              name="password"
+              value="123456"
+              placeholder="请输入数据库密码"
+              required>
+          </label>
+
+          <button class="zhang_btn" type="submit" id="zhang_db_submit">建立连接 / CONNECT</button>
+        </form>
+
+        <div class="zhang_msg" id="zhang_db_msg" role="status" aria-live="polite">
+          <span class="zhang_msg_icon">◇</span>
+          <span class="zhang_msg_text" id="zhang_db_msg_text">等待输入账号信息并建立连接</span>
+        </div>
+
+        <dl class="zhang_db_info" id="zhang_db_info" hidden>
+          <div class="zhang_db_info_item">
+            <dt>HOST / 主机</dt>
+            <dd id="zhang_info_host">-</dd>
+          </div>
+          <div class="zhang_db_info_item">
+            <dt>DATABASE / 数据库</dt>
+            <dd id="zhang_info_database">-</dd>
+          </div>
+          <div class="zhang_db_info_item">
+            <dt>STATUS / 库状态</dt>
+            <dd id="zhang_info_exists">-</dd>
+          </div>
+          <div class="zhang_db_info_item">
+            <dt>VERSION / 版本</dt>
+            <dd id="zhang_info_version">-</dd>
+          </div>
+        </dl>
+      </section>
+    </main>
+
+    <footer class="zhang_footer">
+      <span class="zhang_prompt">zhang@cleaner:~$ database_link<span class="zhang_cursor">_</span></span>
+      <span class="zhang_copy">24001010312 · 张轩铭 · 2026</span>
+    </footer>
+  </div>
+
+  <script src="js/zhang_index.js"></script>
+  <script src="js/zhang_database.js"></script>
+</body>
+</html>

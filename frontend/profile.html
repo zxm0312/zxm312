@@ -1,0 +1,116 @@
+<!-- 姓名：张轩铭 | 学号：24001010312 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>个人中心 | AI 办公重复文本清理工具</title>
+  <link rel="stylesheet" href="css/zhang_iconfont.css">
+  <link rel="stylesheet" href="css/zhang_mobile.css">
+</head>
+<body data-page="profile">
+  <canvas id="zhang_canvas" class="zhang_canvas" aria-hidden="true"></canvas>
+  <div class="zhang_scanlines" aria-hidden="true"></div>
+
+  <div class="zhang_m_page">
+    <header class="zhang_m_header">
+      <a class="zhang_m_brand" href="index.html" aria-label="返回首页">
+        <span class="zhang_m_logo">Z</span>
+        <b>个人中心</b>
+      </a>
+      <span class="zhang_m_header_meta">PROFILE</span>
+      <a class="zhang_m_header_action" href="clean.html" aria-label="开始清理">
+        <i class="zhang_icon zhang_icon_clean"></i>
+      </a>
+    </header>
+
+    <main>
+      <div class="zhang_m_loading" id="zhang_profile_loading">
+        <span class="zhang_m_spinner"></span>正在读取账号信息…
+      </div>
+
+      <!-- 未登录引导 -->
+      <section class="zhang_m_guest" id="zhang_profile_guest" hidden>
+        <div class="zhang_m_guest_icon"><i class="zhang_icon zhang_icon_chart"></i></div>
+        <h2>你还没有登录</h2>
+        <p>登录后可查看收藏模板、清理历史，并同步个人资料。</p>
+        <div class="zhang_m_guest_actions">
+          <a class="zhang_m_btn" href="login.html">去登录</a>
+          <a class="zhang_m_btn zhang_m_btn_ghost" href="register.html">注册账号</a>
+        </div>
+      </section>
+
+      <!-- 已登录资料 -->
+      <section class="zhang_m_profile_card" id="zhang_profile_card" hidden>
+        <div class="zhang_m_avatar" id="zhang_profile_avatar">Z</div>
+        <div class="zhang_m_profile_info">
+          <div class="zhang_m_profile_name" id="zhang_profile_name">未命名用户</div>
+          <div class="zhang_m_profile_user" id="zhang_profile_username">@unknown</div>
+          <div class="zhang_m_profile_tags">
+            <span class="zhang_m_role" id="zhang_profile_role">普通用户 USER</span>
+          </div>
+        </div>
+        <span class="zhang_m_profile_time" id="zhang_profile_time"></span>
+      </section>
+
+      <div id="zhang_profile_main" hidden>
+        <!-- 收藏列表 -->
+        <section class="zhang_m_section" aria-label="我的收藏">
+          <div class="zhang_m_section_head">
+            <h2><span>//</span> 我的收藏</h2>
+            <a class="zhang_m_more" href="list.html">找模板 →</a>
+          </div>
+          <div class="zhang_m_list" id="zhang_fav_list"></div>
+        </section>
+
+        <!-- 清理历史 -->
+        <section class="zhang_m_section" aria-label="清理历史">
+          <div class="zhang_m_section_head">
+            <h2><span>//</span> 最近清理</h2>
+            <a class="zhang_m_more" href="clean.html">去清理 →</a>
+          </div>
+          <div id="zhang_history_list"></div>
+        </section>
+
+        <!-- 设置 -->
+        <section class="zhang_m_section" aria-label="设置">
+          <div class="zhang_m_section_head">
+            <h2><span>//</span> 设置</h2>
+          </div>
+          <div class="zhang_m_settings">
+            <a class="zhang_m_setting" href="clean.html">清理偏好设置 <span>STRICTNESS</span></a>
+            <a class="zhang_m_setting" href="list.html">模板收藏中心 <span>TEMPLATE</span></a>
+            <a class="zhang_m_setting" href="admin/dashboard.html">管理端入口 <span>ADMIN</span></a>
+          </div>
+          <button class="zhang_m_btn zhang_m_btn_ghost zhang_m_btn_block" id="zhang_logout_btn" type="button">退出登录</button>
+        </section>
+      </div>
+
+      <!-- 管理端入口（始终展示，硬性需求） -->
+      <section class="zhang_m_admin" aria-label="管理端入口">
+        <div class="zhang_m_admin_head"><i>◆</i> 管理端入口 / ADMIN PANEL</div>
+        <p class="zhang_m_admin_desc">管理端首页：admin/dashboard.html，点击下方按钮或链接即可进入后台管理界面。</p>
+        <span class="zhang_m_admin_url" id="zhang_admin_url">admin/dashboard.html</span>
+        <a class="zhang_m_btn zhang_m_btn_block" id="zhang_admin_link" href="admin/dashboard.html">进入管理端</a>
+      </section>
+    </main>
+
+    <footer class="zhang_m_footer">
+      <span>24001010312 · 张轩铭 · 2026</span>
+      <span>PROFILE / MOBILE</span>
+    </footer>
+  </div>
+
+  <button class="zhang_m_top" id="zhang_top_btn" type="button" aria-label="返回顶部">↑</button>
+
+  <nav class="zhang_m_tabbar" aria-label="底部导航">
+    <a class="zhang_m_tab" href="index.html" data-tab="index"><i class="zhang_icon zhang_icon_home"></i><span>首页</span></a>
+    <a class="zhang_m_tab" href="list.html" data-tab="list"><i class="zhang_icon zhang_icon_list"></i><span>模板</span></a>
+    <a class="zhang_m_tab" href="clean.html" data-tab="clean"><i class="zhang_icon zhang_icon_clean"></i><span>清理</span></a>
+    <a class="zhang_m_tab" href="profile.html" data-tab="profile"><i class="zhang_icon zhang_icon_chart"></i><span>我的</span></a>
+  </nav>
+
+  <script src="js/zhang_mobile.js"></script>
+  <script src="js/zhang_index.js"></script>
+</body>
+</html>

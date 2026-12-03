@@ -1,0 +1,182 @@
+<!-- 姓名：张轩铭 | 学号：24001010312 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>重复文本清理 | AI 办公重复文本清理工具</title>
+  <link rel="stylesheet" href="css/zhang_iconfont.css">
+  <link rel="stylesheet" href="css/zhang_mobile.css">
+  <link rel="stylesheet" href="css/zhang_clean.css">
+</head>
+<body data-page="clean">
+  <canvas id="zhang_canvas" class="zhang_canvas" aria-hidden="true"></canvas>
+  <div class="zhang_scanlines" aria-hidden="true"></div>
+
+  <div class="zhang_m_page zhang_clean_page">
+    <header class="zhang_m_header">
+      <a class="zhang_m_back" href="index.html"><i>‹</i> 首页</a>
+      <span class="zhang_m_header_title">重复文本清理</span>
+      <a class="zhang_m_header_action" href="profile.html" aria-label="个人中心">
+        <i class="zhang_icon zhang_icon_chart"></i>
+      </a>
+    </header>
+
+    <main>
+      <section class="zhang_clean_head">
+        <p class="zhang_m_kicker">// SEMANTIC DUPLICATE CLEANER</p>
+        <h1 class="zhang_clean_title">重复文本清理</h1>
+        <p class="zhang_clean_desc">粘贴或上传文本，识别语义重复与冗余表达；结果需确认后才生效，原文随时可回滚。</p>
+      </section>
+
+      <!-- ========== 01 输入区 ========== -->
+      <section class="zhang_block zhang_reveal" id="zhang_block_input">
+        <div class="zhang_block_bar">
+          <span><i class="zhang_icon zhang_icon_clean"></i> 01 INPUT / 输入区</span>
+          <span class="zhang_block_state" id="zhang_input_state">IDLE</span>
+        </div>
+
+        <div class="zhang_block_body">
+          <div class="zhang_tabs" role="tablist">
+            <button class="zhang_tab is_active" type="button" data-mode="paste">粘贴文本</button>
+            <button class="zhang_tab" type="button" data-mode="file">上传文件</button>
+          </div>
+
+          <div class="zhang_pane is_active" data-pane="paste">
+            <textarea
+              class="zhang_textarea"
+              id="zhang_text"
+              placeholder="在此粘贴需要清理的文本，例如会议纪要、周报、需求文档……"></textarea>
+          </div>
+
+          <div class="zhang_pane" data-pane="file">
+            <label class="zhang_drop" for="zhang_file">
+              <i class="zhang_icon zhang_icon_clean"></i>
+              <b>点击选择文本文件</b>
+              <span>支持 .txt / .md / .csv / .log，UTF-8 编码</span>
+              <input type="file" id="zhang_file" accept=".txt,.md,.csv,.log,text/plain" hidden>
+            </label>
+            <p class="zhang_file_name" id="zhang_file_name">未选择文件</p>
+          </div>
+
+          <div class="zhang_options">
+            <div class="zhang_option_group">
+              <span class="zhang_option_label">匹配严格度 / STRICTNESS</span>
+              <div class="zhang_seg" id="zhang_strictness">
+                <button type="button" data-value="strict">严格匹配</button>
+                <button type="button" data-value="medium" class="is_active">中等同义</button>
+                <button type="button" data-value="loose">宽松语义</button>
+              </div>
+            </div>
+
+            <div class="zhang_option_group">
+              <span class="zhang_option_label">过滤开关 / FILTERS</span>
+              <div class="zhang_filters">
+                <label class="zhang_switch">
+                  <input type="checkbox" id="zhang_ignore_punct" checked>
+                  <span>忽略标点差异</span>
+                </label>
+                <label class="zhang_switch">
+                  <input type="checkbox" id="zhang_ignore_space" checked>
+                  <span>忽略换行空格</span>
+                </label>
+                <label class="zhang_switch">
+                  <input type="checkbox" id="zhang_ignore_case">
+                  <span>忽略大小写</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="zhang_actions">
+            <button class="zhang_btn" type="button" id="zhang_detect_btn">开始识别 / DETECT</button>
+            <button class="zhang_btn zhang_btn_ghost" type="button" id="zhang_clear_btn">清空输入</button>
+          </div>
+
+          <div class="zhang_msg" id="zhang_msg" role="status" aria-live="polite">
+            <span class="zhang_msg_icon">◇</span>
+            <span class="zhang_msg_text" id="zhang_msg_text">等待输入文本后开始识别</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 02 对比预览区 ========== -->
+      <section class="zhang_block zhang_reveal" id="zhang_block_compare">
+        <div class="zhang_block_bar">
+          <span><i class="zhang_icon zhang_icon_list"></i> 02 COMPARE / 对比预览</span>
+          <span class="zhang_block_state" id="zhang_compare_state">WAITING</span>
+        </div>
+
+        <div class="zhang_stats" id="zhang_stats">
+          <span class="zhang_engine is_local" id="zhang_engine">ENGINE: LOCAL</span>
+          <span>文本片段 <b id="zhang_stat_segments">0</b></span>
+          <span>重复分组 <b id="zhang_stat_groups">0</b></span>
+          <span>疑似重复 <b id="zhang_stat_dupes">0</b></span>
+        </div>
+
+        <div class="zhang_loading" id="zhang_loading" hidden>
+          <span class="zhang_spinner"></span>
+          <span id="zhang_loading_text">正在分析文本语义，请稍候……</span>
+        </div>
+
+        <div class="zhang_groups" id="zhang_groups">
+          <div class="zhang_empty">尚未识别。请在上方输入文本并点击「开始识别」。</div>
+        </div>
+      </section>
+
+      <!-- ========== 03 结果输出区 ========== -->
+      <section class="zhang_block zhang_reveal" id="zhang_block_result">
+        <div class="zhang_block_bar">
+          <span><i class="zhang_icon zhang_icon_chart"></i> 03 RESULT / 结果输出</span>
+          <span class="zhang_block_state" id="zhang_result_state">ORIGINAL</span>
+        </div>
+
+        <div class="zhang_result_grid">
+          <div>
+            <label class="zhang_result_label" for="zhang_result_text">清理后文本 / CLEANED TEXT</label>
+            <textarea class="zhang_result_text" id="zhang_result_text" readonly
+              placeholder="确认清理后，这里会输出纯净文本"></textarea>
+
+            <div class="zhang_actions">
+              <button class="zhang_btn" type="button" id="zhang_apply_btn" disabled>批量确认清理</button>
+              <button class="zhang_btn zhang_btn_ghost" type="button" id="zhang_rollback_btn" disabled>一键回滚原文</button>
+            </div>
+
+            <div class="zhang_export">
+              <span>导出 / EXPORT</span>
+              <button type="button" id="zhang_export_original" disabled>原始全文</button>
+              <button type="button" id="zhang_export_cleaned" disabled>清理后文本</button>
+              <button type="button" id="zhang_export_report" disabled>重复对比清单</button>
+            </div>
+          </div>
+
+          <div class="zhang_log">
+            <h3>操作日志 / OPERATION LOG</h3>
+            <ul class="zhang_log_list" id="zhang_logs">
+              <li class="zhang_log_empty">暂无操作记录</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="zhang_m_footer">
+      <span>zhang@cleaner:~$ semantic_clean_</span>
+      <span>24001010312 · 张轩铭 · 2026</span>
+    </footer>
+  </div>
+
+  <button class="zhang_m_top" id="zhang_top_btn" type="button" aria-label="返回顶部">↑</button>
+
+  <nav class="zhang_m_tabbar" aria-label="底部导航">
+    <a class="zhang_m_tab" href="index.html" data-tab="index"><i class="zhang_icon zhang_icon_home"></i><span>首页</span></a>
+    <a class="zhang_m_tab" href="list.html" data-tab="list"><i class="zhang_icon zhang_icon_list"></i><span>模板</span></a>
+    <a class="zhang_m_tab" href="clean.html" data-tab="clean"><i class="zhang_icon zhang_icon_clean"></i><span>清理</span></a>
+    <a class="zhang_m_tab" href="profile.html" data-tab="profile"><i class="zhang_icon zhang_icon_chart"></i><span>我的</span></a>
+  </nav>
+
+  <script src="js/zhang_mobile.js"></script>
+  <script src="js/zhang_clean.js"></script>
+  <script src="js/zhang_index.js"></script>
+</body>
+</html>

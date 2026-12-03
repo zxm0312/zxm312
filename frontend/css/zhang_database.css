@@ -1,0 +1,261 @@
+/*
+ * 姓名：张轩铭 | 学号：24001010312 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
+ * 说明：数据库连接页样式（沿用首页霓虹基础，追加表单与状态提示样式）
+ */
+.zhang_db_page {
+  width: min(780px, calc(100% - 48px));
+}
+
+/* ---------- 页头 ---------- */
+.zhang_db_head {
+  padding: 6px 0 28px;
+  border-bottom: 1px dashed rgba(0, 240, 255, 0.2);
+}
+
+.zhang_back {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 20px;
+  font-family: var(--zhang-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.16em;
+  color: rgba(126, 231, 255, 0.85);
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(0, 240, 255, 0.35);
+}
+
+.zhang_back .zhang_icon {
+  font-size: 13px;
+}
+
+.zhang_db_panel_bar .zhang_icon {
+  margin-right: 6px;
+  font-size: 12px;
+  color: rgba(0, 240, 255, 0.85);
+}
+
+.zhang_back:hover {
+  color: #ffffff;
+  border-bottom-color: var(--zhang-magenta);
+}
+
+.zhang_db_title {
+  position: relative;
+  margin-top: 8px;
+  font-size: clamp(26px, 4.4vw, 40px);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #f2fdff;
+  text-shadow:
+    0 0 16px rgba(0, 240, 255, 0.35),
+    0 0 44px rgba(0, 240, 255, 0.14);
+}
+
+.zhang_db_desc {
+  margin-top: 12px;
+  color: #a8c2d8;
+  font-size: 14px;
+}
+
+/* ---------- 面板 ---------- */
+.zhang_db_main {
+  padding-top: 30px;
+}
+
+.zhang_db_panel {
+  position: relative;
+  padding: 0 24px 24px;
+  border: 1px solid var(--zhang-line);
+  background:
+    linear-gradient(150deg, rgba(0, 240, 255, 0.06), rgba(255, 45, 149, 0.03) 55%, transparent),
+    rgba(7, 12, 22, 0.82);
+  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
+  box-shadow: 0 0 0 1px rgba(0, 240, 255, 0.06) inset, 0 22px 52px rgba(0, 0, 0, 0.5);
+}
+
+.zhang_db_panel_bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 -24px 22px;
+  padding: 12px 24px;
+  border-bottom: 1px dashed rgba(0, 240, 255, 0.2);
+  font-family: var(--zhang-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: rgba(0, 240, 255, 0.75);
+}
+
+.zhang_db_state {
+  padding: 2px 9px;
+  border: 1px solid rgba(127, 150, 179, 0.4);
+  color: rgba(127, 150, 179, 0.9);
+}
+
+.zhang_db_state.is_ok {
+  border-color: rgba(77, 255, 158, 0.55);
+  color: #7dffb6;
+  box-shadow: 0 0 12px rgba(77, 255, 158, 0.22);
+}
+
+.zhang_db_state.is_fail {
+  border-color: rgba(255, 45, 149, 0.55);
+  color: #ff8fc0;
+  box-shadow: 0 0 12px rgba(255, 45, 149, 0.22);
+}
+
+/* ---------- 表单 ---------- */
+.zhang_db_form {
+  display: grid;
+  gap: 18px;
+}
+
+.zhang_field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.zhang_field_label {
+  font-family: var(--zhang-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+  color: rgba(0, 240, 255, 0.7);
+}
+
+.zhang_input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid rgba(0, 240, 255, 0.24);
+  background: rgba(3, 7, 14, 0.9);
+  color: #eafcff;
+  font-family: var(--zhang-mono);
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  outline: none;
+  transition: border-color 0.24s ease, box-shadow 0.24s ease, background-color 0.24s ease;
+}
+
+.zhang_input::placeholder {
+  color: rgba(127, 150, 179, 0.6);
+}
+
+.zhang_input:focus {
+  border-color: var(--zhang-cyan);
+  background: rgba(0, 240, 255, 0.05);
+  box-shadow: 0 0 0 1px rgba(0, 240, 255, 0.35) inset, 0 0 18px rgba(0, 240, 255, 0.2);
+}
+
+.zhang_btn {
+  margin-top: 4px;
+  padding: 13px 20px;
+  border: 1px solid var(--zhang-magenta);
+  background: linear-gradient(100deg, rgba(255, 45, 149, 0.22), rgba(0, 240, 255, 0.16));
+  color: #ffffff;
+  font-family: var(--zhang-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  cursor: pointer;
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+  transition: box-shadow 0.24s ease, background-color 0.24s ease, transform 0.18s ease;
+}
+
+.zhang_btn:hover:not(:disabled) {
+  background: linear-gradient(100deg, rgba(255, 45, 149, 0.38), rgba(0, 240, 255, 0.28));
+  box-shadow: 0 0 22px rgba(255, 45, 149, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.12) inset;
+  transform: translateY(-1px);
+}
+
+.zhang_btn:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+/* ---------- 状态提示 ---------- */
+.zhang_msg {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 13px 16px;
+  border: 1px solid rgba(127, 150, 179, 0.3);
+  background: rgba(10, 16, 28, 0.8);
+  font-size: 13.5px;
+  color: #a8c2d8;
+  transition: border-color 0.24s ease, color 0.24s ease, box-shadow 0.24s ease;
+}
+
+.zhang_msg_icon {
+  font-family: var(--zhang-mono);
+  line-height: 1.5;
+}
+
+.zhang_msg.is_ok {
+  border-color: rgba(77, 255, 158, 0.5);
+  background: rgba(77, 255, 158, 0.07);
+  color: #9dffc8;
+  box-shadow: 0 0 18px rgba(77, 255, 158, 0.12);
+}
+
+.zhang_msg.is_fail {
+  border-color: rgba(255, 45, 149, 0.55);
+  background: rgba(255, 45, 149, 0.08);
+  color: #ff9cc8;
+  box-shadow: 0 0 18px rgba(255, 45, 149, 0.14);
+}
+
+/* ---------- 连接信息 ---------- */
+.zhang_db_info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1px;
+  margin-top: 18px;
+  border: 1px solid rgba(0, 240, 255, 0.14);
+  background: rgba(0, 240, 255, 0.14);
+}
+
+.zhang_db_info[hidden] {
+  display: none;
+}
+
+.zhang_db_info_item {
+  padding: 10px 14px;
+  background: rgba(4, 8, 16, 0.94);
+}
+
+.zhang_db_info_item dt {
+  font-family: var(--zhang-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: rgba(0, 240, 255, 0.62);
+}
+
+.zhang_db_info_item dd {
+  margin-top: 2px;
+  font-size: 13.5px;
+  color: #eafcff;
+  word-break: break-all;
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 640px) {
+  .zhang_db_page {
+    width: calc(100% - 28px);
+  }
+
+  .zhang_db_panel {
+    padding: 0 16px 18px;
+  }
+
+  .zhang_db_panel_bar {
+    margin: 0 -16px 18px;
+    padding: 10px 16px;
+  }
+
+  .zhang_btn {
+    letter-spacing: 0.1em;
+  }
+}

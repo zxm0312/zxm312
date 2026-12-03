@@ -1,6 +1,6 @@
 /*
  * 姓名：张轩铭 | 学号：24001010312 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
- * 说明：首页交互 —— Canvas 粒子背景动画 + 鼠标视差联动
+ * 说明：首页赛博背景 —— 透视网格 + 代码雨 + 随机故障切片
  */
 (function zhang_initIndexPage() {
   const zhang_canvas = document.getElementById('zhang_canvas');
@@ -12,40 +12,42 @@
 
   const zhang_ctx = zhang_canvas.getContext('2d');
   const zhang_motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const zhang_palette = ['76, 201, 240', '167, 139, 250', '59, 130, 246'];
+  const zhang_glyphs = '01アイウエオカキクケコサシスセソタチツテトナニヌネノABCDEF<>/{}[]#$%&*';
 
   let zhang_width = 0;
   let zhang_height = 0;
-  let zhang_particles = [];
+  let zhang_ratio = 1;
+  let zhang_columns = [];
+  let zhang_gridOffset = 0;
   let zhang_frameId = 0;
+  let zhang_lastTime = 0;
 
-  const zhang_pointer = { x: -9999, y: -9999, active: false };
+  let zhang_glitchUntil = 0;
+  let zhang_nextGlitch = 2400;
 
-  // 根据屏幕尺寸计算粒子数量，兼顾性能
-  function zhang_getParticleCount() {
-    const zhang_area = zhang_width * zhang_height;
-    return Math.max(36, Math.min(110, Math.round(zhang_area / 16000)));
+  function zhang_randomGlyph() {
+    return zhang_glyphs.charAt(Math.floor(Math.random() * zhang_glyphs.length));
   }
 
-  function zhang_createParticles() {
-    const zhang_count = zhang_getParticleCount();
-    zhang_particles = [];
+  // 生成代码雨列
+  function zhang_createColumns() {
+    const zhang_columnWidth = 26;
+    const zhang_count = Math.max(12, Math.floor(zhang_width / zhang_columnWidth));
+    zhang_columns = [];
 
     for (let zhang_i = 0; zhang_i < zhang_count; zhang_i += 1) {
-      zhang_particles.push({
-        x: Math.random() * zhang_width,
+      zhang_columns.push({
+        x: zhang_i * zhang_columnWidth + zhang_columnWidth / 2,
         y: Math.random() * zhang_height,
-        vx: (Math.random() - 0.5) * 0.32,
-        vy: (Math.random() - 0.5) * 0.32,
-        r: Math.random() * 1.4 + 0.9,
-        color: zhang_palette[Math.floor(Math.random() * zhang_palette.length)],
-        alpha: Math.random() * 0.4 + 0.45
+        speed: Math.random() * 1.5 + 0.55,
+        alpha: Math.random() * 0.14 + 0.07,
+        magenta: Math.random() < 0.16
       });
     }
   }
 
   function zhang_resize() {
-    const zhang_ratio = Math.min(window.devicePixelRatio || 1, 2);
+    zhang_ratio = Math.min(window.devicePixelRatio || 1, 2);
     zhang_width = window.innerWidth;
     zhang_height = window.innerHeight;
 
@@ -55,74 +57,133 @@
     zhang_canvas.style.height = `${zhang_height}px`;
 
     zhang_ctx.setTransform(zhang_ratio, 0, 0, zhang_ratio, 0, 0);
-    zhang_createParticles();
+    zhang_createColumns();
   }
 
-  function zhang_draw() {
-    zhang_ctx.clearRect(0, 0, zhang_width, zhang_height);
+  // 代码雨
+  function zhang_drawRain() {
+    zhang_ctx.font = '13px "Cascadia Mono", Consolas, monospace';
+    zhang_ctx.textAlign = 'center';
 
-    // 粒子位移
-    for (let zhang_i = 0; zhang_i < zhang_particles.length; zhang_i += 1) {
-      const zhang_p = zhang_particles[zhang_i];
-      zhang_p.x += zhang_p.vx;
-      zhang_p.y += zhang_p.vy;
+    for (let zhang_i = 0; zhang_i < zhang_columns.length; zhang_i += 1) {
+      const zhang_col = zhang_columns[zhang_i];
+      zhang_col.y += zhang_col.speed;
 
-      if (zhang_p.x < -20) zhang_p.x = zhang_width + 20;
-      if (zhang_p.x > zhang_width + 20) zhang_p.x = -20;
-      if (zhang_p.y < -20) zhang_p.y = zhang_height + 20;
-      if (zhang_p.y > zhang_height + 20) zhang_p.y = -20;
+      if (zhang_col.y > zhang_height + 40) {
+        zhang_col.y = -20;
+        zhang_col.speed = Math.random() * 1.5 + 0.55;
+        zhang_col.alpha = Math.random() * 0.14 + 0.07;
+      }
+
+      const zhang_text = zhang_randomGlyph();
+      const zhang_headColor = zhang_col.magenta
+        ? `rgba(255, 45, 149, ${zhang_col.alpha + 0.16})`
+        : `rgba(120, 250, 255, ${zhang_col.alpha + 0.16})`;
+
+      zhang_ctx.fillStyle = zhang_headColor;
+      zhang_ctx.fillText(zhang_text, zhang_col.x, zhang_col.y);
+
+      // 拖尾
+      zhang_ctx.fillStyle = zhang_col.magenta
+        ? `rgba(255, 45, 149, ${zhang_col.alpha * 0.45})`
+        : `rgba(0, 240, 255, ${zhang_col.alpha * 0.45})`;
+      zhang_ctx.fillText(zhang_text, zhang_col.x, zhang_col.y - 18);
+      zhang_ctx.fillText(zhang_text, zhang_col.x, zhang_col.y - 36);
+    }
+  }
+
+  // 透视网格
+  function zhang_drawGrid() {
+    const zhang_horizon = zhang_height * 0.68;
+    const zhang_centerX = zhang_width / 2;
+    const zhang_depth = zhang_height - zhang_horizon;
+
+    // 射线
+    for (let zhang_i = -14; zhang_i <= 14; zhang_i += 1) {
+      const zhang_endX = zhang_centerX + zhang_i * (zhang_width / 7);
+      const zhang_fade = 1 - Math.abs(zhang_i) / 16;
 
       zhang_ctx.beginPath();
-      zhang_ctx.arc(zhang_p.x, zhang_p.y, zhang_p.r, 0, Math.PI * 2);
-      zhang_ctx.fillStyle = `rgba(${zhang_p.color}, ${zhang_p.alpha})`;
-      zhang_ctx.fill();
+      zhang_ctx.moveTo(zhang_centerX, zhang_horizon);
+      zhang_ctx.lineTo(zhang_endX, zhang_height + 40);
+      zhang_ctx.strokeStyle = `rgba(0, 200, 255, ${0.14 * zhang_fade})`;
+      zhang_ctx.lineWidth = 1;
+      zhang_ctx.stroke();
     }
 
-    // 粒子之间连线
-    for (let zhang_i = 0; zhang_i < zhang_particles.length; zhang_i += 1) {
-      const zhang_a = zhang_particles[zhang_i];
+    // 横向扫描线
+    const zhang_total = 26;
+    for (let zhang_i = 0; zhang_i < zhang_total; zhang_i += 1) {
+      const zhang_t = ((zhang_i + zhang_gridOffset) % zhang_total) / zhang_total;
+      const zhang_y = zhang_horizon + zhang_depth * Math.pow(zhang_t, 2.3);
+      const zhang_alpha = 0.03 + zhang_t * 0.2;
 
-      for (let zhang_j = zhang_i + 1; zhang_j < zhang_particles.length; zhang_j += 1) {
-        const zhang_b = zhang_particles[zhang_j];
-        const zhang_dx = zhang_a.x - zhang_b.x;
-        const zhang_dy = zhang_a.y - zhang_b.y;
-        const zhang_dist = Math.hypot(zhang_dx, zhang_dy);
+      zhang_ctx.beginPath();
+      zhang_ctx.moveTo(0, zhang_y);
+      zhang_ctx.lineTo(zhang_width, zhang_y);
+      zhang_ctx.strokeStyle = `rgba(120, 220, 255, ${zhang_alpha})`;
+      zhang_ctx.lineWidth = 1;
+      zhang_ctx.stroke();
+    }
 
-        if (zhang_dist < 132) {
-          zhang_ctx.beginPath();
-          zhang_ctx.moveTo(zhang_a.x, zhang_a.y);
-          zhang_ctx.lineTo(zhang_b.x, zhang_b.y);
-          zhang_ctx.strokeStyle = `rgba(120, 170, 255, ${(1 - zhang_dist / 132) * 0.2})`;
-          zhang_ctx.lineWidth = 0.8;
-          zhang_ctx.stroke();
-        }
-      }
+    // 地平线
+    const zhang_gradient = zhang_ctx.createLinearGradient(0, 0, zhang_width, 0);
+    zhang_gradient.addColorStop(0, 'rgba(0, 240, 255, 0)');
+    zhang_gradient.addColorStop(0.5, 'rgba(0, 240, 255, 0.35)');
+    zhang_gradient.addColorStop(1, 'rgba(255, 45, 149, 0)');
 
-      // 鼠标附近的粒子与指针连线
-      if (zhang_pointer.active) {
-        const zhang_mdx = zhang_a.x - zhang_pointer.x;
-        const zhang_mdy = zhang_a.y - zhang_pointer.y;
-        const zhang_mdist = Math.hypot(zhang_mdx, zhang_mdy);
+    zhang_ctx.beginPath();
+    zhang_ctx.moveTo(0, zhang_horizon);
+    zhang_ctx.lineTo(zhang_width, zhang_horizon);
+    zhang_ctx.strokeStyle = zhang_gradient;
+    zhang_ctx.lineWidth = 1.4;
+    zhang_ctx.stroke();
+  }
 
-        if (zhang_mdist < 190) {
-          zhang_ctx.beginPath();
-          zhang_ctx.moveTo(zhang_a.x, zhang_a.y);
-          zhang_ctx.lineTo(zhang_pointer.x, zhang_pointer.y);
-          zhang_ctx.strokeStyle = `rgba(76, 201, 240, ${(1 - zhang_mdist / 190) * 0.34})`;
-          zhang_ctx.lineWidth = 0.9;
-          zhang_ctx.stroke();
-        }
-      }
+  // 随机故障切片
+  function zhang_drawGlitch(zhang_now) {
+    if (zhang_now > zhang_nextGlitch) {
+      zhang_glitchUntil = zhang_now + 180;
+      zhang_nextGlitch = zhang_now + 2600 + Math.random() * 4200;
+    }
+
+    if (zhang_now > zhang_glitchUntil) {
+      return;
+    }
+
+    const zhang_slices = 3 + Math.floor(Math.random() * 3);
+
+    for (let zhang_i = 0; zhang_i < zhang_slices; zhang_i += 1) {
+      const zhang_y = Math.random() * zhang_height;
+      const zhang_h = 1 + Math.random() * 3;
+      const zhang_color = Math.random() < 0.5 ? '0, 240, 255' : '255, 45, 149';
+
+      zhang_ctx.fillStyle = `rgba(${zhang_color}, ${0.1 + Math.random() * 0.14})`;
+      zhang_ctx.fillRect(0, zhang_y, zhang_width, zhang_h);
     }
   }
 
-  function zhang_loop() {
-    zhang_draw();
+  function zhang_draw(zhang_now) {
+    zhang_ctx.clearRect(0, 0, zhang_width, zhang_height);
+
+    zhang_drawRain();
+    zhang_drawGrid();
+    zhang_drawGlitch(zhang_now);
+  }
+
+  function zhang_loop(zhang_now) {
+    const zhang_delta = zhang_lastTime ? Math.min(zhang_now - zhang_lastTime, 60) : 16;
+    zhang_lastTime = zhang_now;
+
+    zhang_gridOffset += zhang_delta * 0.006;
+    zhang_draw(zhang_now);
+
     zhang_frameId = window.requestAnimationFrame(zhang_loop);
   }
 
   function zhang_start() {
     window.cancelAnimationFrame(zhang_frameId);
+    zhang_lastTime = 0;
     zhang_frameId = window.requestAnimationFrame(zhang_loop);
   }
 
@@ -134,7 +195,7 @@
   function zhang_applyMotionPreference() {
     if (zhang_motionQuery.matches) {
       zhang_stop();
-      zhang_draw();
+      zhang_draw(0);
     } else {
       zhang_start();
     }
@@ -147,21 +208,9 @@
     zhang_resizeTimer = window.setTimeout(() => {
       zhang_resize();
       if (zhang_motionQuery.matches) {
-        zhang_draw();
+        zhang_draw(0);
       }
     }, 160);
-  });
-
-  window.addEventListener('pointermove', (zhang_event) => {
-    zhang_pointer.x = zhang_event.clientX;
-    zhang_pointer.y = zhang_event.clientY;
-    zhang_pointer.active = true;
-  });
-
-  window.addEventListener('pointerleave', () => {
-    zhang_pointer.active = false;
-    zhang_pointer.x = -9999;
-    zhang_pointer.y = -9999;
   });
 
   document.addEventListener('visibilitychange', () => {
@@ -179,5 +228,5 @@
   zhang_resize();
   zhang_applyMotionPreference();
 
-  console.log('[zhang] 首页加载完成：canvas 粒子动画已启动');
+  console.log('[zhang] 背景动画已启动：赛博网格 + 代码雨');
 })();

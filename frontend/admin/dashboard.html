@@ -1,0 +1,101 @@
+<!-- 姓名：张轩铭 | 学号：24001010312 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>管理端 · 仪表盘 | AI 办公重复文本清理工具</title>
+  <link rel="stylesheet" href="../css/zhang_iconfont.css">
+  <link rel="stylesheet" href="../css/zhang_index.css">
+  <link rel="stylesheet" href="../css/zhang_admin.css">
+</head>
+<body class="zhang_admin_body" data-admin-page="dashboard">
+  <div class="zhang_admin_shell">
+    <header class="zhang_admin_top">
+      <div class="zhang_admin_top_main">
+        <p class="zhang_admin_kicker">SYS://ZHANG_ADMIN</p>
+        <h1 class="zhang_admin_page_title">管理端 · 仪表盘</h1>
+      </div>
+      <div class="zhang_admin_top_side">
+        <span class="zhang_admin_who" id="zhang_admin_who">管理员</span>
+        <button class="zhang_admin_logout" type="button" id="zhang_admin_logout">退出</button>
+      </div>
+    </header>
+
+    <main class="zhang_admin_main">
+      <section class="zhang_admin_stats" aria-label="数据概览">
+        <div class="zhang_admin_stat">
+          <div class="zhang_admin_stat_code">USER_TOTAL</div>
+          <div class="zhang_admin_stat_no" id="zhang_admin_stat_user">0</div>
+          <div class="zhang_admin_stat_label">用户数</div>
+        </div>
+        <div class="zhang_admin_stat">
+          <div class="zhang_admin_stat_code">ARTICLE_TOTAL</div>
+          <div class="zhang_admin_stat_no" id="zhang_admin_stat_article">0</div>
+          <div class="zhang_admin_stat_label">文章数</div>
+        </div>
+        <div class="zhang_admin_stat">
+          <div class="zhang_admin_stat_code">CATEGORY_TOTAL</div>
+          <div class="zhang_admin_stat_no" id="zhang_admin_stat_category">0</div>
+          <div class="zhang_admin_stat_label">分类数</div>
+        </div>
+        <div class="zhang_admin_stat">
+          <div class="zhang_admin_stat_code">CLEAN_TASK_TOTAL</div>
+          <div class="zhang_admin_stat_no" id="zhang_admin_stat_task">0</div>
+          <div class="zhang_admin_stat_label">清理任务数</div>
+        </div>
+      </section>
+
+      <section class="zhang_admin_panel" aria-labelledby="zhang_admin_trend_title">
+        <div class="zhang_admin_panel_head">
+          <h2 id="zhang_admin_trend_title">近 7 天清理任务趋势</h2>
+          <span class="zhang_admin_state" id="zhang_admin_trend_state">LOADING</span>
+        </div>
+        <div class="zhang_admin_chart_wrap">
+          <canvas id="zhang_admin_chart" width="300" height="190" aria-label="近 7 天清理任务趋势折线图"></canvas>
+          <div class="zhang_admin_chart_empty" id="zhang_admin_chart_empty" hidden>暂无趋势数据</div>
+        </div>
+        <div class="zhang_admin_chart_legend">
+          <span><i class="zhang_admin_dot"></i>每日清理任务数</span>
+          <span><i class="zhang_admin_dot is_magenta"></i>数据节点</span>
+        </div>
+      </section>
+
+      <h2 class="zhang_admin_section_title">快捷入口</h2>
+      <section class="zhang_admin_quick" aria-label="快捷入口">
+        <a href="article.html">
+          <i class="zhang_icon zhang_icon_list"></i>
+          <span>文章管理</span>
+        </a>
+        <a href="category.html">
+          <i class="zhang_icon zhang_icon_database"></i>
+          <span>分类管理</span>
+        </a>
+        <a href="user.html">
+          <span class="zhang_admin_nav_glyph">◉</span>
+          <span>用户管理</span>
+        </a>
+      </section>
+
+      <footer class="zhang_admin_foot">
+        <span>ADMIN CONSOLE · V1.0</span>
+        <span>24001010312 · 张轩铭</span>
+      </footer>
+    </main>
+  </div>
+
+  <nav class="zhang_admin_nav" aria-label="管理端导航">
+    <a class="is_active" href="dashboard.html" aria-current="page">
+      <i class="zhang_icon zhang_icon_chart"></i><span>仪表盘</span>
+    </a>
+    <a href="article.html"><i class="zhang_icon zhang_icon_list"></i><span>文章</span></a>
+    <a href="category.html"><i class="zhang_icon zhang_icon_database"></i><span>分类</span></a>
+    <a href="user.html"><span class="zhang_admin_nav_glyph">◉</span><span>用户</span></a>
+    <a href="../index.html"><i class="zhang_icon zhang_icon_home"></i><span>返回前台</span></a>
+  </nav>
+
+  <div class="zhang_admin_toast" id="zhang_admin_toast" role="status" aria-live="polite"></div>
+
+  <script src="../js/zhang_admin.js"></script>
+</body>
+</html>

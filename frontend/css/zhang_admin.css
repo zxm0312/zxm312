@@ -1,0 +1,1049 @@
+/*
+ * 姓名：张轩铭 | 学号：24001010312 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+ * 说明：管理端移动端样式（375–430px 基准，霓虹暗色 + 底部导航 + 卡片列表 + 弹窗表单）
+ */
+.zhang_admin_body {
+  color-scheme: dark;
+  font-family: var(--zhang-sans);
+  color: var(--zhang-text);
+}
+
+.zhang_admin_shell {
+  position: relative;
+  z-index: 3;
+  width: min(480px, 100%);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 0 14px 108px;
+}
+
+/* ---------- 顶部标题栏 ---------- */
+.zhang_admin_top {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 -14px 14px;
+  padding: 16px 18px 13px;
+  border-bottom: 1px dashed rgba(0, 240, 255, 0.18);
+  background: rgba(4, 5, 10, 0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.zhang_admin_top_main {
+  min-width: 0;
+}
+
+.zhang_admin_kicker {
+  font-family: var(--zhang-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.24em;
+  color: var(--zhang-magenta);
+  text-transform: uppercase;
+}
+
+.zhang_admin_page_title {
+  margin-top: 3px;
+  font-size: clamp(20px, 5.6vw, 24px);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #f2fdff;
+  text-shadow: 0 0 14px rgba(0, 240, 255, 0.3);
+}
+
+.zhang_admin_top_side {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+  padding-top: 4px;
+}
+
+.zhang_admin_who {
+  max-width: 92px;
+  overflow: hidden;
+  padding: 4px 8px;
+  border: 1px solid rgba(0, 240, 255, 0.3);
+  font-family: var(--zhang-mono);
+  font-size: 10.5px;
+  color: #9fdcf0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.zhang_admin_logout {
+  padding: 5px 10px;
+  border: 1px solid rgba(255, 45, 149, 0.45);
+  background: rgba(255, 45, 149, 0.08);
+  color: #ff9cc8;
+  font-family: var(--zhang-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.zhang_admin_logout:hover {
+  background: rgba(255, 45, 149, 0.18);
+  box-shadow: 0 0 14px rgba(255, 45, 149, 0.25);
+}
+
+/* ---------- 仪表盘统计 ---------- */
+.zhang_admin_main {
+  padding-top: 2px;
+}
+
+.zhang_admin_stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.zhang_admin_stat {
+  position: relative;
+  overflow: hidden;
+  padding: 13px 14px 12px;
+  border: 1px solid rgba(0, 240, 255, 0.22);
+  background:
+    linear-gradient(150deg, rgba(0, 240, 255, 0.08), rgba(7, 12, 22, 0.88) 60%),
+    rgba(7, 12, 22, 0.8);
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+}
+
+.zhang_admin_stat::after {
+  content: "";
+  position: absolute;
+  right: -22px;
+  bottom: -22px;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 45, 149, 0.24), transparent 70%);
+  pointer-events: none;
+}
+
+.zhang_admin_stat_code {
+  font-family: var(--zhang-mono);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  color: rgba(0, 240, 255, 0.62);
+}
+
+.zhang_admin_stat_no {
+  margin-top: 4px;
+  font-family: var(--zhang-mono);
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #f2fdff;
+  text-shadow: 0 0 14px rgba(0, 240, 255, 0.32);
+}
+
+.zhang_admin_stat_label {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--zhang-muted);
+}
+
+/* ---------- 面板 ---------- */
+.zhang_admin_panel {
+  position: relative;
+  margin-top: 14px;
+  border: 1px solid rgba(0, 240, 255, 0.2);
+  background:
+    linear-gradient(155deg, rgba(0, 240, 255, 0.05), rgba(255, 45, 149, 0.03) 58%, transparent),
+    rgba(7, 12, 22, 0.82);
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+}
+
+.zhang_admin_panel_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 14px;
+  border-bottom: 1px dashed rgba(0, 240, 255, 0.18);
+}
+
+.zhang_admin_panel_head h2 {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: #d9f7ff;
+}
+
+.zhang_admin_state {
+  padding: 2px 8px;
+  border: 1px solid rgba(127, 150, 179, 0.4);
+  font-family: var(--zhang-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  color: rgba(127, 150, 179, 0.9);
+}
+
+.zhang_admin_state.is_ok {
+  border-color: rgba(77, 255, 158, 0.55);
+  color: #7dffb6;
+}
+
+.zhang_admin_state.is_fail {
+  border-color: rgba(255, 45, 149, 0.55);
+  color: #ff8fc0;
+}
+
+.zhang_admin_chart_wrap {
+  position: relative;
+  padding: 8px 6px 0;
+}
+
+.zhang_admin_chart_wrap canvas {
+  display: block;
+  width: 100%;
+  height: 190px;
+}
+
+.zhang_admin_chart_empty {
+  position: absolute;
+  inset: 8px 6px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(4, 8, 16, 0.62);
+  font-family: var(--zhang-mono);
+  font-size: 12px;
+  color: rgba(127, 150, 179, 0.85);
+}
+
+.zhang_admin_chart_empty[hidden] {
+  display: none;
+}
+
+.zhang_admin_chart_legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 6px 14px 13px;
+  font-family: var(--zhang-mono);
+  font-size: 10px;
+  color: rgba(127, 150, 179, 0.9);
+}
+
+.zhang_admin_chart_legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.zhang_admin_dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--zhang-cyan);
+  box-shadow: 0 0 8px rgba(0, 240, 255, 0.7);
+}
+
+.zhang_admin_dot.is_magenta {
+  background: var(--zhang-magenta);
+  box-shadow: 0 0 8px rgba(255, 45, 149, 0.7);
+}
+
+/* ---------- 区块标题与快捷入口 ---------- */
+.zhang_admin_section_title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 20px 2px 10px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #d9f7ff;
+}
+
+.zhang_admin_section_title::before {
+  content: "//";
+  font-family: var(--zhang-mono);
+  font-size: 12px;
+  color: var(--zhang-magenta);
+}
+
+.zhang_admin_quick {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.zhang_admin_quick a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 15px 6px 13px;
+  border: 1px solid rgba(0, 240, 255, 0.22);
+  background: rgba(7, 12, 22, 0.78);
+  color: #d9f7ff;
+  font-size: 12px;
+  text-decoration: none;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
+}
+
+.zhang_admin_quick a:active {
+  transform: scale(0.97);
+}
+
+.zhang_admin_quick a:hover {
+  border-color: var(--zhang-magenta);
+  box-shadow: 0 0 18px rgba(255, 45, 149, 0.2);
+}
+
+.zhang_admin_quick .zhang_icon {
+  font-size: 20px;
+  color: var(--zhang-cyan);
+  text-shadow: 0 0 10px rgba(0, 240, 255, 0.45);
+}
+
+.zhang_admin_nav_glyph {
+  font-family: var(--zhang-mono);
+  font-size: 17px;
+  line-height: 1;
+  color: rgba(127, 150, 179, 0.9);
+}
+
+.zhang_admin_quick .zhang_admin_nav_glyph {
+  font-size: 20px;
+  color: var(--zhang-cyan);
+  text-shadow: 0 0 10px rgba(0, 240, 255, 0.45);
+}
+
+/* ---------- 工具栏与表单控件 ---------- */
+.zhang_admin_toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 12px;
+}
+
+.zhang_admin_search {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.zhang_admin_input,
+.zhang_admin_select,
+.zhang_admin_textarea {
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 12px;
+  border: 1px solid rgba(0, 240, 255, 0.24);
+  border-radius: 0;
+  background: rgba(3, 7, 14, 0.92);
+  color: #eafcff;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.zhang_admin_textarea {
+  min-height: 84px;
+  font-family: var(--zhang-mono);
+  font-size: 13px;
+  line-height: 1.7;
+  resize: vertical;
+}
+
+.zhang_admin_input::placeholder,
+.zhang_admin_textarea::placeholder {
+  color: rgba(127, 150, 179, 0.6);
+}
+
+.zhang_admin_input:focus,
+.zhang_admin_select:focus,
+.zhang_admin_textarea:focus {
+  border-color: var(--zhang-cyan);
+  box-shadow: 0 0 0 1px rgba(0, 240, 255, 0.25) inset, 0 0 16px rgba(0, 240, 255, 0.16);
+}
+
+.zhang_admin_search .zhang_admin_input {
+  flex: 1 1 150px;
+  width: auto;
+}
+
+.zhang_admin_search .zhang_admin_select {
+  flex: 0 1 108px;
+  width: auto;
+}
+
+.zhang_admin_search .zhang_admin_btn {
+  flex: 0 0 auto;
+}
+
+.zhang_admin_btn {
+  min-height: 42px;
+  padding: 10px 16px;
+  border: 1px solid rgba(0, 240, 255, 0.4);
+  background: rgba(0, 240, 255, 0.08);
+  color: #9fdcf0;
+  font-family: var(--zhang-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.16s ease;
+}
+
+.zhang_admin_btn:hover:not(:disabled) {
+  border-color: var(--zhang-cyan);
+  color: #ffffff;
+  box-shadow: 0 0 16px rgba(0, 240, 255, 0.24);
+}
+
+.zhang_admin_btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.zhang_admin_btn_primary {
+  border-color: var(--zhang-magenta);
+  background: linear-gradient(100deg, rgba(255, 45, 149, 0.26), rgba(0, 240, 255, 0.18));
+  color: #ffffff;
+}
+
+.zhang_admin_btn_primary:hover:not(:disabled) {
+  border-color: var(--zhang-magenta);
+  box-shadow: 0 0 20px rgba(255, 45, 149, 0.32);
+}
+
+.zhang_admin_btn_danger {
+  border-color: rgba(255, 45, 149, 0.5);
+  background: rgba(255, 45, 149, 0.08);
+  color: #ff9cc8;
+}
+
+.zhang_admin_btn_danger:hover:not(:disabled) {
+  border-color: var(--zhang-magenta);
+  box-shadow: 0 0 16px rgba(255, 45, 149, 0.26);
+}
+
+.zhang_admin_btn_sm {
+  min-height: 30px;
+  padding: 5px 12px;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
+.zhang_admin_add {
+  width: 100%;
+}
+
+/* ---------- 列表 ---------- */
+.zhang_admin_list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.zhang_admin_item {
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid rgba(0, 240, 255, 0.18);
+  background: rgba(7, 12, 22, 0.78);
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+  transition: border-color 0.22s ease;
+}
+
+.zhang_admin_item:hover {
+  border-color: rgba(0, 240, 255, 0.34);
+}
+
+.zhang_admin_item_plain {
+  flex-direction: column;
+  gap: 0;
+}
+
+.zhang_admin_cover {
+  position: relative;
+  flex: 0 0 78px;
+  width: 78px;
+  height: 78px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 240, 255, 0.2);
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.16), rgba(255, 45, 149, 0.18));
+}
+
+.zhang_admin_cover img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.zhang_admin_cover_ph {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    135deg,
+    rgba(0, 240, 255, 0.12) 0,
+    rgba(0, 240, 255, 0.12) 6px,
+    transparent 6px,
+    transparent 12px
+  );
+}
+
+.zhang_admin_item_body {
+  flex: 1;
+  min-width: 0;
+}
+
+.zhang_admin_item_top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.zhang_admin_item_title {
+  flex: 1;
+  min-width: 0;
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: #eafcff;
+  word-break: break-word;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.zhang_admin_item_desc {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-top: 5px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--zhang-muted);
+  word-break: break-word;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.zhang_admin_item_meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 10px;
+  margin-top: 7px;
+  font-family: var(--zhang-mono);
+  font-size: 10px;
+  color: rgba(127, 150, 179, 0.85);
+}
+
+.zhang_admin_tag {
+  color: rgba(0, 240, 255, 0.75);
+}
+
+.zhang_admin_item_actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 9px;
+}
+
+.zhang_admin_self_flag {
+  font-family: var(--zhang-mono);
+  font-size: 10px;
+  color: rgba(255, 230, 0, 0.85);
+}
+
+/* ---------- 徽标 ---------- */
+.zhang_admin_badge {
+  display: inline-block;
+  flex: 0 0 auto;
+  padding: 2px 7px;
+  border: 1px solid;
+  font-family: var(--zhang-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.zhang_admin_badge.is_on {
+  border-color: rgba(77, 255, 158, 0.5);
+  background: rgba(77, 255, 158, 0.08);
+  color: #7dffb6;
+}
+
+.zhang_admin_badge.is_off {
+  border-color: rgba(127, 150, 179, 0.4);
+  background: rgba(127, 150, 179, 0.08);
+  color: #9aa9bd;
+}
+
+.zhang_admin_badge.is_admin {
+  border-color: rgba(255, 45, 149, 0.5);
+  background: rgba(255, 45, 149, 0.1);
+  color: #ff9cc8;
+}
+
+.zhang_admin_badge.is_user {
+  border-color: rgba(0, 240, 255, 0.4);
+  background: rgba(0, 240, 255, 0.07);
+  color: #7ee7ff;
+}
+
+/* ---------- 用户卡片 ---------- */
+.zhang_admin_user_head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.zhang_admin_avatar {
+  display: flex;
+  flex: 0 0 42px;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(0, 240, 255, 0.4);
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, rgba(0, 240, 255, 0.28), rgba(255, 45, 149, 0.14));
+  font-family: var(--zhang-mono);
+  font-size: 16px;
+  font-weight: 700;
+  color: #eafcff;
+  text-transform: uppercase;
+}
+
+.zhang_admin_user_name {
+  flex: 1;
+  min-width: 0;
+}
+
+.zhang_admin_username {
+  display: block;
+  margin-top: 3px;
+  font-family: var(--zhang-mono);
+  font-size: 10.5px;
+  color: rgba(0, 240, 255, 0.68);
+}
+
+/* ---------- 分页 ---------- */
+.zhang_admin_pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.zhang_admin_pager[hidden] {
+  display: none;
+}
+
+.zhang_admin_pager span {
+  font-family: var(--zhang-mono);
+  font-size: 10.5px;
+  color: rgba(127, 150, 179, 0.9);
+  text-align: center;
+}
+
+/* ---------- 加载与空状态 ---------- */
+.zhang_admin_loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 36px 18px;
+  font-family: var(--zhang-mono);
+  font-size: 12px;
+  color: #7ee7ff;
+}
+
+.zhang_admin_spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(0, 240, 255, 0.25);
+  border-top-color: var(--zhang-cyan);
+  border-radius: 50%;
+  animation: zhang_admin_spin 0.8s linear infinite;
+}
+
+@keyframes zhang_admin_spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.zhang_admin_empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 34px 18px;
+  border: 1px dashed rgba(127, 150, 179, 0.32);
+  font-family: var(--zhang-mono);
+  font-size: 12px;
+  color: rgba(127, 150, 179, 0.9);
+  text-align: center;
+}
+
+.zhang_admin_empty_icon {
+  font-size: 24px;
+  color: rgba(0, 240, 255, 0.5);
+}
+
+/* ---------- 弹窗 ---------- */
+body.zhang_admin_modal_open {
+  overflow: hidden;
+}
+
+.zhang_admin_modal {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.zhang_admin_modal[hidden] {
+  display: none;
+}
+
+.zhang_admin_modal_mask {
+  position: absolute;
+  inset: 0;
+  background: rgba(2, 4, 9, 0.78);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.zhang_admin_modal_card {
+  position: relative;
+  z-index: 1;
+  width: min(480px, 100%);
+  max-height: 92vh;
+  overflow-y: auto;
+  padding: 0 16px 20px;
+  border: 1px solid rgba(0, 240, 255, 0.28);
+  border-bottom: none;
+  background:
+    linear-gradient(160deg, rgba(0, 240, 255, 0.06), rgba(7, 12, 22, 0.98) 42%),
+    rgba(7, 12, 22, 0.98);
+  box-shadow: 0 -18px 60px rgba(0, 0, 0, 0.7);
+  animation: zhang_admin_sheet 0.28s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+@keyframes zhang_admin_sheet {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.zhang_admin_modal_head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 -16px 14px;
+  padding: 13px 16px;
+  border-bottom: 1px dashed rgba(0, 240, 255, 0.18);
+  background: rgba(6, 10, 18, 0.97);
+}
+
+.zhang_admin_modal_head h2 {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #eafcff;
+}
+
+.zhang_admin_modal_close {
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgba(0, 240, 255, 0.3);
+  background: none;
+  color: #9fdcf0;
+  font-family: var(--zhang-mono);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.zhang_admin_modal_close:hover {
+  border-color: var(--zhang-magenta);
+  color: #ffffff;
+}
+
+/* ---------- 表单 ---------- */
+.zhang_admin_form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.zhang_admin_field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.zhang_admin_field_label {
+  font-family: var(--zhang-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: rgba(0, 240, 255, 0.68);
+}
+
+.zhang_admin_field_label em {
+  font-style: normal;
+  color: var(--zhang-magenta);
+}
+
+.zhang_admin_form_actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.zhang_admin_form_actions button {
+  flex: 1;
+}
+
+/* ---------- 底部导航 ---------- */
+.zhang_admin_nav {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  z-index: 50;
+  width: min(480px, 100%);
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid rgba(0, 240, 255, 0.22);
+  background: rgba(4, 7, 14, 0.97);
+  box-shadow: 0 -12px 32px rgba(0, 0, 0, 0.55);
+  transform: translateX(-50%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.zhang_admin_nav a {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 0 5px;
+  color: rgba(127, 150, 179, 0.95);
+  font-size: 10.5px;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+.zhang_admin_nav a .zhang_icon,
+.zhang_admin_nav a .zhang_admin_nav_glyph {
+  font-size: 17px;
+  line-height: 1;
+}
+
+.zhang_admin_nav a.is_active {
+  color: #eafcff;
+}
+
+.zhang_admin_nav a.is_active .zhang_icon,
+.zhang_admin_nav a.is_active .zhang_admin_nav_glyph {
+  color: var(--zhang-cyan);
+  text-shadow: 0 0 10px rgba(0, 240, 255, 0.7);
+}
+
+.zhang_admin_nav a.is_active::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 20px;
+  height: 2px;
+  background: var(--zhang-magenta);
+  box-shadow: 0 0 10px var(--zhang-magenta);
+  transform: translateX(-50%);
+}
+
+/* ---------- 页脚 ---------- */
+.zhang_admin_foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 26px;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(0, 240, 255, 0.16);
+  font-family: var(--zhang-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: rgba(127, 150, 179, 0.7);
+}
+
+/* ---------- 轻提示 ---------- */
+.zhang_admin_toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(86px + env(safe-area-inset-bottom, 0px));
+  z-index: 100;
+  max-width: min(420px, calc(100% - 32px));
+  padding: 10px 16px;
+  border: 1px solid rgba(0, 240, 255, 0.4);
+  background: rgba(6, 12, 20, 0.97);
+  color: #d9f7ff;
+  font-family: var(--zhang-mono);
+  font-size: 12px;
+  line-height: 1.5;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 12px);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+}
+
+.zhang_admin_toast.is_show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.zhang_admin_toast.is_ok {
+  border-color: rgba(77, 255, 158, 0.55);
+  color: #9dffc8;
+}
+
+.zhang_admin_toast.is_fail {
+  border-color: rgba(255, 45, 149, 0.6);
+  color: #ff9cc8;
+}
+
+/* ---------- 登录页 ---------- */
+.zhang_admin_login {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 28px 18px 40px;
+}
+
+.zhang_admin_login_card {
+  width: 100%;
+  max-width: 380px;
+  padding: 26px 22px 22px;
+  border: 1px solid rgba(0, 240, 255, 0.26);
+  background:
+    linear-gradient(150deg, rgba(0, 240, 255, 0.07), rgba(255, 45, 149, 0.04) 55%, transparent),
+    rgba(7, 12, 22, 0.9);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.6);
+  clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 24px 100%, 0 calc(100% - 24px));
+}
+
+.zhang_admin_login_title {
+  margin: 8px 0 6px;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #f2fdff;
+  text-shadow: 0 0 16px rgba(0, 240, 255, 0.35);
+}
+
+.zhang_admin_login_desc {
+  margin-bottom: 18px;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--zhang-muted);
+}
+
+.zhang_admin_form_msg {
+  min-height: 18px;
+  font-family: var(--zhang-mono);
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: #ff8fc0;
+}
+
+.zhang_admin_form_msg.is_ok {
+  color: #7dffb6;
+}
+
+.zhang_admin_login_foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(0, 240, 255, 0.18);
+  font-family: var(--zhang-mono);
+  font-size: 10.5px;
+  color: rgba(127, 150, 179, 0.85);
+}
+
+.zhang_admin_link {
+  color: #7ee7ff;
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(0, 240, 255, 0.4);
+}
+
+.zhang_admin_link:hover {
+  color: #ffffff;
+  border-bottom-color: var(--zhang-magenta);
+}
+
+/* ---------- 大屏微调 ---------- */
+@media (min-width: 520px) {
+  .zhang_admin_modal {
+    align-items: center;
+  }
+
+  .zhang_admin_modal_card {
+    max-height: 86vh;
+    border-bottom: 1px solid rgba(0, 240, 255, 0.28);
+    clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+  }
+
+  .zhang_admin_shell {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .zhang_admin_top {
+    margin-left: -18px;
+    margin-right: -18px;
+    padding-left: 22px;
+    padding-right: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zhang_admin_modal_card {
+    animation: none;
+  }
+
+  .zhang_admin_spinner {
+    animation-duration: 2s;
+  }
+}

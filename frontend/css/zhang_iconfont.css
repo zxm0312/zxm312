@@ -1,0 +1,44 @@
+/*
+ * 姓名：张轩铭 | 学号：24001010312 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
+ * 说明：本地生成的 iconfont 图标字体（字体文件位于 ../fonts/）
+ */
+@font-face {
+  font-family: "zhang_iconfont";
+  src:
+    url("../fonts/zhang_iconfont.woff") format("woff"),
+    url("../fonts/zhang_iconfont.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+.zhang_icon {
+  display: inline-block;
+  font-family: "zhang_iconfont" !important;
+  font-style: normal;
+  font-weight: normal;
+  line-height: 1;
+  text-rendering: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.zhang_icon_home::before {
+  content: "\e600";
+}
+
+.zhang_icon_database::before {
+  content: "\e601";
+}
+
+.zhang_icon_clean::before {
+  content: "\e602";
+}
+
+.zhang_icon_list::before {
+  content: "\e603";
+}
+
+.zhang_icon_chart::before {
+  content: "\e604";
+}

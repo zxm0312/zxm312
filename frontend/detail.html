@@ -1,0 +1,81 @@
+<!-- 姓名：张轩铭 | 学号：24001010312 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>模板详情 | AI 办公重复文本清理工具</title>
+  <link rel="stylesheet" href="css/zhang_iconfont.css">
+  <link rel="stylesheet" href="css/zhang_mobile.css">
+</head>
+<body data-page="detail">
+  <canvas id="zhang_canvas" class="zhang_canvas" aria-hidden="true"></canvas>
+  <div class="zhang_scanlines" aria-hidden="true"></div>
+
+  <div class="zhang_m_page">
+    <header class="zhang_m_header">
+      <a class="zhang_m_back" href="list.html"><i>‹</i> 模板</a>
+      <span class="zhang_m_header_title">模板详情</span>
+      <a class="zhang_m_header_action" href="index.html" aria-label="返回首页">
+        <i class="zhang_icon zhang_icon_home"></i>
+      </a>
+    </header>
+
+    <main>
+      <div class="zhang_m_loading" id="zhang_detail_loading">
+        <span class="zhang_m_spinner"></span>正在加载模板详情…
+      </div>
+
+      <div class="zhang_m_empty" id="zhang_detail_error" hidden></div>
+
+      <article id="zhang_detail_article" hidden>
+        <div class="zhang_m_detail_cover">
+          <img class="zhang_m_img" id="zhang_detail_cover" src="images/duplicate-text-scanning.jpg" alt="模板封面">
+        </div>
+
+        <div class="zhang_m_detail_head">
+          <span class="zhang_m_pill" id="zhang_detail_category">未分类</span>
+          <h1 class="zhang_m_detail_title" id="zhang_detail_title">正在加载…</h1>
+          <p class="zhang_m_detail_summary" id="zhang_detail_summary"></p>
+          <div class="zhang_m_detail_meta">
+            <span id="zhang_detail_views">0 浏览</span>
+            <span id="zhang_detail_date"></span>
+            <span>张轩铭 · 24001010312</span>
+          </div>
+        </div>
+
+        <div class="zhang_m_detail_content" id="zhang_detail_body"></div>
+
+        <div class="zhang_m_actions">
+          <button class="zhang_m_btn zhang_m_btn_block zhang_m_fav_btn" id="zhang_detail_fav" type="button">☆ 收藏模板</button>
+        </div>
+      </article>
+
+      <section class="zhang_m_section" aria-label="相关推荐">
+        <div class="zhang_m_section_head">
+          <h2><span>//</span> 相关推荐</h2>
+          <a class="zhang_m_more" href="list.html">更多模板 →</a>
+        </div>
+        <div class="zhang_m_list" id="zhang_detail_related"></div>
+      </section>
+    </main>
+
+    <footer class="zhang_m_footer">
+      <span>24001010312 · 张轩铭 · 2026</span>
+      <span>TEMPLATE DETAIL / MOBILE</span>
+    </footer>
+  </div>
+
+  <button class="zhang_m_top" id="zhang_top_btn" type="button" aria-label="返回顶部">↑</button>
+
+  <nav class="zhang_m_tabbar" aria-label="底部导航">
+    <a class="zhang_m_tab" href="index.html" data-tab="index"><i class="zhang_icon zhang_icon_home"></i><span>首页</span></a>
+    <a class="zhang_m_tab" href="list.html" data-tab="list"><i class="zhang_icon zhang_icon_list"></i><span>模板</span></a>
+    <a class="zhang_m_tab" href="clean.html" data-tab="clean"><i class="zhang_icon zhang_icon_clean"></i><span>清理</span></a>
+    <a class="zhang_m_tab" href="profile.html" data-tab="profile"><i class="zhang_icon zhang_icon_chart"></i><span>我的</span></a>
+  </nav>
+
+  <script src="js/zhang_mobile.js"></script>
+  <script src="js/zhang_index.js"></script>
+</body>
+</html>
