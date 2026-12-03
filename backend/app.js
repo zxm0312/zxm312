@@ -21,6 +21,15 @@ zhang_app.use(zhang_express.urlencoded({ extended: true }));
 // 托管前端静态资源
 zhang_app.use(zhang_express.static(zhang_path.join(__dirname, '..', 'frontend')));
 
+// 业务接口（统一 /api 前缀）
+zhang_app.use('/api/database', require('./routes/zhang_database'));
+zhang_app.use('/api/clean', require('./routes/zhang_clean'));
+zhang_app.use('/api/category', require('./routes/zhang_category'));
+zhang_app.use('/api/article', require('./routes/zhang_article'));
+zhang_app.use('/api/user', require('./routes/zhang_user'));
+zhang_app.use('/api/favorite', require('./routes/zhang_favorite'));
+zhang_app.use('/api/admin', require('./routes/zhang_admin'));
+
 // /api 下未匹配到的请求统一返回 JSON
 zhang_app.use('/api', (zhang_req, zhang_res) => {
   zhang_res.status(404).json({ code: 404, msg: '接口不存在', data: {} });

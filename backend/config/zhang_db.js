@@ -15,7 +15,9 @@ const zhang_pool = zhang_mysql.createPool({
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0,
-  charset: 'utf8mb4'
+  charset: 'utf8mb4',
+  // 本地 MySQL 8+ 默认 caching_sha2_password，需允许获取服务端公钥
+  allowPublicKeyRetrieval: true
 });
 
 module.exports = zhang_pool;
